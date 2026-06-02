@@ -1,0 +1,33 @@
+# CSV Encoding Fixer - Checklist
+
+- [x] Theme and Styles Setup
+  - [x] Configure `src/styles/global.css` with Vercel design system color palette (dark/light) in Tailwind v4
+  - [x] Load Inter/Geist fonts and JetBrains Mono monospace font
+- [x] Layout Implementation
+  - [x] Modify `src/layouts/Layout.astro` with SEO metadata, theme toggle script, and placeholder Google Analytics
+  - [x] Add Vercel-style Navbar (sticky header, logo, theme toggle, links)
+  - [x] Add Vercel-style Footer (4-column links including features, legal, contact, and about)
+- [x] Core Component Development
+  - [x] Create `src/components/StepIndicator.astro` (Upload -> Fix -> Download steps)
+  - [x] Create `src/components/ToolContainer.astro` (the client-side processing core with PapaParse/SheetJS)
+- [x] Homepage Integration
+  - [x] Update `src/pages/index.astro` with hero mesh gradient and FAQ content
+- [x] Feature/SEO Landing Pages
+  - [x] Create `src/pages/features/encoding.astro`
+  - [x] Create `src/pages/features/delimiter.astro`
+  - [x] Create `src/pages/features/dates.astro`
+  - [x] Create `src/pages/features/numbers.astro`
+- [x] Legal & Static Support Pages
+  - [x] Create `src/pages/about.astro`
+  - [x] Create `src/pages/privacy.astro` (AdSense-ready Privacy Policy)
+  - [x] Create `src/pages/terms-and-conditions.astro`
+  - [x] Create `src/pages/contact.astro`
+- [x] Error Pages
+  - [x] Create `src/pages/404.astro`
+  - [x] Create `src/pages/500.astro`
+- [x] Technical SEO Assets
+  - [x] Create `public/robots.txt`
+  - [x] Create `public/sitemap.xml`
+- [x] Verification & Preview
+  - [x] Run dev server
+  - [x] Verify features and formatting options

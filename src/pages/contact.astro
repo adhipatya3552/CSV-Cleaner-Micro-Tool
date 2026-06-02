@@ -1,0 +1,132 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout 
+  title="Contact Us | CSV Encoding Fixer"
+  description="Get in touch with us for questions or support about our tool to fix CSV encoding online. We value your feedback on our client-side CSV cleaners."
+  canonicalUrl="https://fixcsvencoding.com/contact"
+>
+  <div class="bg-canvas border-b border-hairline py-16 md:py-24">
+    <div class="max-w-4xl mx-auto px-4">
+      <span class="font-mono text-xs text-success uppercase tracking-wider font-semibold">Get in Touch</span>
+      <h1 class="text-3xl md:text-5xl font-semibold tracking-tight text-ink mt-3 mb-6">
+        Contact support.
+      </h1>
+      <p class="text-sm md:text-base text-body leading-relaxed max-w-2xl mb-8">
+        Have questions about file conversions, security standards, or feature requests? Fill out the form below or email us directly at <span class="font-mono font-semibold text-ink">support@fixcsvencoding.com</span>. We typically respond within 24 hours.
+      </p>
+    </div>
+  </div>
+
+  <div class="bg-canvas-soft py-16 md:py-24">
+    <div class="max-w-xl mx-auto px-4">
+      
+      <!-- Contact Form Box -->
+      <div class="border border-hairline rounded-xl bg-canvas p-6 md:p-8 shadow-sm">
+        
+        <!-- Form block -->
+        <form id="contact-form" class="flex flex-col gap-5 block">
+          <div>
+            <label for="name" class="block text-[11px] font-mono uppercase tracking-wider text-mute mb-2 font-semibold">Your Name</label>
+            <input 
+              type="text" 
+              id="name" 
+              required
+              placeholder="Elon Musk"
+              class="w-full bg-canvas text-ink border border-hairline focus:border-hairline-strong focus:outline-none rounded-md px-3.5 h-10 text-xs font-sans placeholder:text-mute/60 transition-colors"
+            />
+          </div>
+
+          <div>
+            <label for="email" class="block text-[11px] font-mono uppercase tracking-wider text-mute mb-2 font-semibold">Email Address</label>
+            <input 
+              type="email" 
+              id="email" 
+              required
+              placeholder="elon@spacex.com"
+              class="w-full bg-canvas text-ink border border-hairline focus:border-hairline-strong focus:outline-none rounded-md px-3.5 h-10 text-xs font-sans placeholder:text-mute/60 transition-colors"
+            />
+          </div>
+
+          <div>
+            <label for="message" class="block text-[11px] font-mono uppercase tracking-wider text-mute mb-2 font-semibold">Message</label>
+            <textarea 
+              id="message" 
+              required
+              rows="5"
+              placeholder="Tell us how we can help you..."
+              class="w-full bg-canvas text-ink border border-hairline focus:border-hairline-strong focus:outline-none rounded-md p-3.5 text-xs font-sans placeholder:text-mute/60 transition-colors resize-none"
+            ></textarea>
+          </div>
+
+          <button 
+            type="submit"
+            class="w-full mt-2 py-2.5 bg-ink text-canvas border border-ink hover:bg-canvas hover:text-ink hover:border-hairline-strong text-xs font-semibold rounded-md transition-all duration-200 cursor-pointer"
+          >
+            Send Message
+          </button>
+        </form>
+
+        <!-- Success Block -->
+        <div id="contact-success" class="hidden text-center py-6">
+          <div class="w-12 h-12 bg-success/10 border border-success/20 rounded-full flex items-center justify-center mx-auto mb-4 text-success">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-semibold text-ink mb-1.5">Message Sent!</h3>
+          <p class="text-xs text-body leading-relaxed max-w-sm mx-auto mb-6">
+            Thank you for reaching out. We have received your inquiry and our support team will get back to you shortly.
+          </p>
+          <button 
+            id="contact-reset-btn" 
+            class="px-4 py-2 border border-hairline text-xs font-semibold text-body hover:text-ink hover:bg-canvas-soft-2 rounded-md transition-colors cursor-pointer"
+          >
+            Send Another Message
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Client-side simulated submit handler -->
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement;
+    const successBlock = document.getElementById('contact-success');
+    const resetBtn = document.getElementById('contact-reset-btn');
+
+    if (form && successBlock) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Simulate sending animation or delay
+        const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending...';
+        }
+
+        setTimeout(() => {
+          form.classList.replace('block', 'hidden');
+          successBlock.classList.replace('hidden', 'block');
+          
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Message';
+          }
+          form.reset();
+        }, 800);
+      });
+    }
+
+    if (resetBtn && form && successBlock) {
+      resetBtn.addEventListener('click', () => {
+        successBlock.classList.replace('block', 'hidden');
+        form.classList.replace('hidden', 'block');
+      });
+    }
+  </script>
+</Layout>

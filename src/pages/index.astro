@@ -1,11 +1,398 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import ToolContainer from '../components/ToolContainer.astro';
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title="Fix CSV Encoding Online — Free Tool | fixcsvencoding.com"
+  description="Fix CSV encoding online for free. Clean messy vendor CSV files, normalize delimiters, fix European decimal separators, and standardise date formats locally."
+  canonicalUrl="https://fixcsvencoding.com"
+>
+  <!-- Hero Section with Vercel Mesh Gradient Backdrop -->
+  <section class="relative overflow-hidden pt-16 pb-12 md:pt-24 md:pb-16 border-b border-hairline bg-canvas">
+    
+    <!-- Atmospheric mesh gradient decoration -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[350px] opacity-10 dark:opacity-[0.15] blur-[120px] pointer-events-none z-0">
+      <div class="absolute top-0 left-1/4 w-[300px] h-[300px] rounded-full bg-gradient-to-br from-[#007cf0] to-[#00dfd8]"></div>
+      <div class="absolute top-10 right-1/4 w-[350px] h-[350px] rounded-full bg-gradient-to-br from-[#7928ca] to-[#ff0080]"></div>
+      <div class="absolute bottom-0 left-1/3 w-[250px] h-[250px] rounded-full bg-gradient-to-br from-[#ff4d4d] to-[#f9cb28]"></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto text-center px-4 relative z-10">
+      <!-- Eyebrow Badge -->
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-mono font-medium rounded-full bg-canvas-soft border border-hairline-strong/20 text-body mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-success animate-pulse"></span>
+        100% Secure & Client-Side
+      </span>
+
+      <!-- Title Sentence Case with trailing period -->
+      <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-ink mb-6 leading-[1.1] font-sans">
+        Fix messy vendor CSV files.<br />
+        <span class="gradient-text-develop">No uploads</span>. <span class="gradient-text-preview">No servers</span>.
+      </h1>
+
+      <!-- Lead paragraph -->
+      <p class="text-sm sm:text-base text-body max-w-xl mx-auto leading-relaxed mb-8">
+        Detect and correct corrupted encodings, bad delimiters, broken date formats, and European decimals in seconds. All files are processed locally in your browser.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Utility Section -->
+  <section class="py-8 bg-canvas-soft relative z-10 border-b border-hairline">
+    <ToolContainer />
+  </section>
+
+  <!-- Feature Cluster Section -->
+  <section class="py-16 md:py-24 bg-canvas border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="font-mono text-xs uppercase tracking-widest text-mute font-semibold mb-3">Core Features</h2>
+        <p class="text-2xl md:text-3xl font-semibold tracking-tight text-ink">Built to fix CSV formatting issues.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Feature 1: Encoding -->
+        <a href="/features/encoding" class="group border border-hairline hover:border-hairline-strong/60 rounded-xl bg-canvas-soft p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5">
+          <div class="p-2.5 rounded-lg border border-hairline bg-canvas w-fit mb-4 group-hover:scale-105 transition-transform text-ink">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 7 4 4 20 4 20 7" />
+              <line x1="9" y1="20" x2="15" y2="20" />
+              <line x1="12" y1="4" x2="12" y2="20" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-semibold text-ink mb-2">Encoding Fixer</h3>
+          <p class="text-xs text-body leading-relaxed">
+            Auto-detects Windows-1252, Latin-1, and ASCII. Safely decodes special characters and standardizes output to UTF-8.
+          </p>
+          <span class="mt-4 inline-flex items-center gap-1 text-[11px] text-success font-medium group-hover:underline">
+            Read Guide 
+            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </span>
+        </a>
+
+        <!-- Feature 2: Separator -->
+        <a href="/features/delimiter" class="group border border-hairline hover:border-hairline-strong/60 rounded-xl bg-canvas-soft p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5">
+          <div class="p-2.5 rounded-lg border border-hairline bg-canvas w-fit mb-4 group-hover:scale-105 transition-transform text-ink">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="1" />
+              <circle cx="12" cy="5" r="1" />
+              <circle cx="12" cy="19" r="1" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-semibold text-ink mb-2">Normalize Delimiters</h3>
+          <p class="text-xs text-body leading-relaxed">
+            Easily detects semicolons, tabs, and pipes inside your files and replaces them with clean standard comma delimiters.
+          </p>
+          <span class="mt-4 inline-flex items-center gap-1 text-[11px] text-success font-medium group-hover:underline">
+            Read Guide 
+            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </span>
+        </a>
+
+        <!-- Feature 3: Numbers -->
+        <a href="/features/numbers" class="group border border-hairline hover:border-hairline-strong/60 rounded-xl bg-canvas-soft p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5">
+          <div class="p-2.5 rounded-lg border border-hairline bg-canvas w-fit mb-4 group-hover:scale-105 transition-transform text-ink">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="5" x2="5" y2="19" />
+              <circle cx="6.5" cy="6.5" r="2.5" />
+              <circle cx="17.5" cy="17.5" r="2.5" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-semibold text-ink mb-2">Fix Decimals</h3>
+          <p class="text-xs text-body leading-relaxed">
+            Identifies European comma decimal notations (e.g. `12,34`) and strips thousands separators (e.g. `1.234,56` to `1234.56`).
+          </p>
+          <span class="mt-4 inline-flex items-center gap-1 text-[11px] text-success font-medium group-hover:underline">
+            Read Guide 
+            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </span>
+        </a>
+
+        <!-- Feature 4: Dates -->
+        <a href="/features/dates" class="group border border-hairline hover:border-hairline-strong/60 rounded-xl bg-canvas-soft p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5">
+          <div class="p-2.5 rounded-lg border border-hairline bg-canvas w-fit mb-4 group-hover:scale-105 transition-transform text-ink">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </div>
+          <h3 class="text-sm font-semibold text-ink mb-2">Standardize Dates</h3>
+          <p class="text-xs text-body leading-relaxed">
+            Scans date columns for formats like `DD-MM-YYYY` or `MM/DD/YYYY` and standardizes them to ISO `YYYY-MM-DD`.
+          </p>
+          <span class="mt-4 inline-flex items-center gap-1 text-[11px] text-success font-medium group-hover:underline">
+            Read Guide 
+            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Competitors Matrix / Trust Section -->
+  <section class="py-16 md:py-24 bg-canvas-soft border-b border-hairline">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="font-mono text-xs uppercase tracking-widest text-mute font-semibold mb-3">Why Us?</h2>
+      <h3 class="text-2xl md:text-3xl font-semibold tracking-tight text-ink mb-8">Better than the alternatives.</h3>
+      
+      <div class="border border-hairline rounded-xl bg-canvas overflow-hidden shadow-sm">
+        <table class="w-full text-xs text-left font-sans">
+          <thead class="bg-canvas-soft border-b border-hairline font-mono uppercase text-[10px] text-mute">
+            <tr>
+              <th class="px-6 py-4">Capability</th>
+              <th class="px-6 py-4">CSV Encoding Fixer</th>
+              <th class="px-6 py-4">Other Cleaners</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-hairline">
+            <tr>
+              <td class="px-6 py-4 font-medium text-ink">Zero Server Uploads</td>
+              <td class="px-6 py-4 text-success font-semibold flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="stroke-success"><polyline points="20 6 9 17 4 12"/></svg> Yes (100% Local)
+              </td>
+              <td class="px-6 py-4 text-mute">Often uploads file</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-medium text-ink">Auto-Encoding Detection</td>
+              <td class="px-6 py-4 text-success font-semibold flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="stroke-success"><polyline points="20 6 9 17 4 12"/></svg> Yes (Win-1252/Latin-1)
+              </td>
+              <td class="px-6 py-4 text-mute">No (Assumes UTF-8)</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-medium text-ink">European Decimal Normalization</td>
+              <td class="px-6 py-4 text-success font-semibold flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="stroke-success"><polyline points="20 6 9 17 4 12"/></svg> Yes
+              </td>
+              <td class="px-6 py-4 text-mute">Requires manual scripting</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-medium text-ink">Excel to CSV Conversion</td>
+              <td class="px-6 py-4 text-success font-semibold flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="stroke-success"><polyline points="20 6 9 17 4 12"/></svg> Yes (via SheetJS)
+              </td>
+              <td class="px-6 py-4 text-mute">Only CSV accepted</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed On-Page SEO Article Section -->
+  <section class="py-16 md:py-24 bg-canvas border-b border-hairline relative z-10">
+    <div class="max-w-4xl mx-auto px-4">
+      <article class="prose dark:prose-invert max-w-none">
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-ink mb-6 text-center">
+          Why Vendor CSV Files Are Messy and How to Fix Them Online
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs text-body leading-relaxed mt-8">
+          <div class="flex flex-col gap-6">
+            <div>
+              <p class="mb-4">
+                If you work with data imports, you have almost certainly encountered a messy spreadsheet. Whether it is an e-commerce platform exporting product feeds, a billing system exporting financial records, or a legacy CRM, vendor files are notoriously inconsistent. When trying to import these sheets into platforms like Salesforce, Shopify, HubSpot, or SQL databases, you are often hit with parsing failures. Knowing <strong>how to fix csv file</strong> issues quickly is critical to keeping operations running smoothly.
+              </p>
+              <p>
+                This is why we built our comprehensive utility. It is designed to help users <strong>fix csv encoding online</strong> without relying on complex Python scripts or command-line tools. Let's look at the primary reasons vendor CSV files break and how our browser-based suite solves them.
+              </p>
+            </div>
+            
+            <div>
+              <h3 class="text-sm font-semibold text-ink mb-2">1. Checking CSV Encoding Online (UTF-8 vs. Legacy Formats)</h3>
+              <p class="mb-4">
+                The most common issue with CSV files is garbled text (also known as Mojibake). This happens when a file is encoded in a legacy format like Windows-1252 or Latin-1 (ISO-8859-1) but opened in an application that assumes UTF-8. Accents (like <code>é</code> or <code>ü</code>) and currency symbols (like <code>€</code> or <code>£</code>) turn into weird character strings like <code>Ã©</code>.
+              </p>
+              <p>
+                To solve this, our engine lets you <strong>check csv encoding online</strong> instantly. It analyzes the byte pattern of your uploaded file to identify its original encoding (e.g., Windows-1252, ASCII, or Latin-1). From there, it handles <strong>how to convert csv file to utf-8 encoding</strong> by decoding the raw binary data locally and writing standard UTF-8 characters. To ensure Microsoft Excel does not corrupt these characters when you re-open the file, we automatically prepend a UTF-8 BOM (Byte Order Mark), forcing Excel to read it with the correct UTF-8 mapping.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-semibold text-ink mb-2">2. The Delimiter Dilemma: Semicolons and Custom Separators</h3>
+              <p>
+                Although CSV stands for Comma-Separated Values, many database exports use semicolons (<code>;</code>), tabs (<code>\t</code>), or pipes (<code>&#124;</code>) as delimiters. European exports, in particular, use semicolons because European numbering uses commas for decimal separations. Our tool acts as an intelligent <strong>csv separator fixer</strong>. It calculates the frequency of potential separators in your file's first few rows to auto-detect the delimiter structure. It then normalizes the layout to a standard comma-separated format. This makes it incredibly easy to <strong>convert vendor csv format</strong> files into standard files ready for database ingestion.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-6">
+            <div>
+              <h3 class="text-sm font-semibold text-ink mb-2">3. Standardizing Inconsistent Date Formats</h3>
+              <p>
+                When aggregating spreadsheets from different regional teams, you will often find date columns formatted differently. One system might export <code>MM/DD/YYYY</code>, another <code>DD-MM-YYYY</code>, and another the standard ISO <code>YYYY-MM-DD</code>. Mixing these styles will crash database tables or cause queries to misinterpret dates (for example, reading July 6th as June 7th). Our date standardizer detects the column structures, determines the source pattern, and allows you to <strong>standardize csv date format</strong> values to clean, padded ISO <code>YYYY-MM-DD</code> entries.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-semibold text-ink mb-2">4. Fixing European Decimals and Number Formatting</h3>
+              <p>
+                European spreadsheets often write decimals with commas (e.g., <code>1.234,56</code> instead of <code>1234.56</code>). Modern database systems will fail to parse these as floating-point numbers. Our system lets you <strong>fix csv decimal separator</strong> parameters and strip thousands separators (dots or spaces) to output clean numeric formats like <code>1234.56</code>. It is a complete utility to <strong>fix european csv online</strong> and format numbers for standard SQL schemas.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-semibold text-ink mb-2">5. Safe, Secure, and 100% In-Browser Data Cleaning</h3>
+              <p class="mb-4">
+                Why use our tool to <strong>clean csv file online</strong> instead of others? Almost all online tools upload your CSV files to their servers for processing. If your spreadsheets contain sensitive customer emails, financial transactions, or corporate keys, uploading them violates strict data compliance policies like GDPR and HIPAA.
+              </p>
+              <p>
+                Our utility runs 100% client-side. Your files are read into your browser's local RAM and processed entirely by JavaScript running on your machine. Zero data is sent to a server. You can even run this utility completely offline. It is the most secure way to clean vendor CSV files without compromising data privacy.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-semibold text-ink mb-2">Final Thoughts: Save Time with Automations</h3>
+              <p>
+                Managing data formats shouldn't require manual script writing. Our tool consolidates the steps of checking encodings, normalizing delimiters, standardizing dates, and resolving number formats into a single, cohesive workflow. Whether you're an analyst, a developer, or a business operations manager, you can now clean, convert, and format any vendor file in a secure environment. Simply drag, review the live preview, and download your standard CSV file.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion Block -->
+  <section id="faq" class="py-16 md:py-24 bg-canvas">
+    <div class="max-w-3xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="font-mono text-xs uppercase tracking-widest text-mute font-semibold mb-3">FAQ</h2>
+        <h3 class="text-2xl md:text-3xl font-semibold tracking-tight text-ink">Frequently Asked Questions</h3>
+      </div>
+
+      <div class="flex flex-col gap-6">
+        <div class="border border-hairline rounded-lg bg-canvas-soft p-5">
+          <h4 class="text-sm font-semibold text-ink mb-2">How does this tool process my files?</h4>
+          <p class="text-xs text-body leading-relaxed">
+            All parsing, issues detection, and data formatting happen locally in your web browser via client-side JavaScript. Your file data is never uploaded to any remote server. Zero data leaves your computer, making it 100% safe.
+          </p>
+        </div>
+
+        <div class="border border-hairline rounded-lg bg-canvas-soft p-5">
+          <h4 class="text-sm font-semibold text-ink mb-2">Does it support Excel spreadsheet formats?</h4>
+          <p class="text-xs text-body leading-relaxed">
+            Yes. You can upload <span class="font-mono bg-canvas-soft-2 px-1 rounded">.xlsx</span> files. The tool reads them via SheetJS and converts them to standard CSV formats locally inside the browser.
+          </p>
+        </div>
+
+        <div class="border border-hairline rounded-lg bg-canvas-soft p-5">
+          <h4 class="text-sm font-semibold text-ink mb-2">Is there a file size limit?</h4>
+          <p class="text-xs text-body leading-relaxed">
+            Since files are processed in your browser's local memory, we recommend keeping file sizes under 50MB for optimal performance. The tool reads huge datasets and renders previews quickly by loading only the first 8 rows in real-time.
+          </p>
+        </div>
+
+        <div class="border border-hairline rounded-lg bg-canvas-soft p-5">
+          <h4 class="text-sm font-semibold text-ink mb-2">Can I clean files containing sensitive corporate or personal data?</h4>
+          <p class="text-xs text-body leading-relaxed">
+            Yes. Since zero bytes are transferred over the internet, this utility is completely compliant with strict GDPR, HIPAA, and internal corporate cybersecurity policies. You can safely run it on offline computers too!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JSON-LD FAQPage Schema for Rich Snippets -->
+  <script type="application/ld+json" is:inline>
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix CSV encoding online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To fix CSV encoding online, upload your file to our secure tool. Our system auto-detects legacy encodings (like Windows-1252 or Latin-1) and converts them to standard UTF-8. All operations are run locally in your browser to ensure absolute privacy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert a CSV file to UTF-8?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can convert a CSV file to UTF-8 encoding by uploading it to our browser-based utility. It decodes legacy text and exports a clean UTF-8 CSV file, complete with a Byte Order Mark (BOM) for compatibility with Microsoft Excel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a CSV delimiter and how do I fix it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A CSV delimiter is the character used to separate columns (usually a comma). Sometimes exports use semicolons, tabs, or pipes. Our tool detects these custom delimiters and normalizes them into standard commas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix European decimal separators in CSV?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "European formats write decimals with commas (e.g. 12,34) and thousands with dots. Our decimal fixer strips thousands dots and converts the decimal commas into dots (12.34) for database compatibility."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I standardize date formats in a CSV file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Upload your file to our utility. The date standardizer automatically detects date columns (e.g. DD/MM/YYYY or MM/DD/YYYY) and reformats all dates to the standard database ISO format (YYYY-MM-DD)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this tool upload my files to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Our tool is 100% client-side. All processing happens inside your browser's local RAM. Your data is never uploaded to any remote server, making it fully secure and GDPR/HIPAA compliant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I fix Excel files too?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Our tool reads Excel (.xlsx) files locally using SheetJS, converts them to standard CSV formats, and allows you to apply formatting fixes before downloading the output."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix special characters in a CSV file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Special characters like accents (é, ü) display incorrectly when opened with an incorrect encoding. Our tool auto-detects the original encoding (such as Latin-1 or Windows-1252) and converts it to UTF-8 to display characters correctly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this CSV encoding fixer free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, our CSV encoding fixer is 100% free to use. There are no registration forms, file size limits, or premium locks on any formatting features."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I clean a messy vendor CSV file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Simply drag and drop your vendor file into our utility. Toggle the recommended fixes (such as fixing encoding, delimiters, decimals, date structures, and trimming whitespaces) and click download to get a clean, standard CSV."
+          }
+        }
+      ]
+    }
+  </script>
 </Layout>

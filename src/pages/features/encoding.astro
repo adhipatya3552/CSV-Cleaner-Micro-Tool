@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout 
+  title="Check CSV Encoding Online & Convert to UTF-8 | fixcsvencoding.com"
+  description="Check CSV encoding online and convert to UTF-8. Easily fix CSV encoding online to repair garbled text, special characters, and corrupted accents for free."
+  canonicalUrl="https://fixcsvencoding.com/features/encoding"
+>
+  <div class="bg-canvas border-b border-hairline py-16 md:py-24">
+    <div class="max-w-4xl mx-auto px-4">
+      <span class="font-mono text-xs text-success uppercase tracking-wider font-semibold">Feature Guide</span>
+      <h1 class="text-3xl md:text-5xl font-semibold tracking-tight text-ink mt-3 mb-6">
+        Fix CSV encoding issues.
+      </h1>
+      <p class="text-sm md:text-base text-body leading-relaxed max-w-2xl mb-8">
+        Are your CSV files showing strange symbols like <code class="font-mono bg-canvas-soft-2 px-1 border border-hairline rounded">Ã©</code> or <code class="font-mono bg-canvas-soft-2 px-1 border border-hairline rounded"></code> instead of accents and currency symbols? That's an encoding mismatch. Convert your files to UTF-8 securely in your browser.
+      </p>
+      <a href="/" class="inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold rounded-md bg-ink text-canvas border border-ink hover:bg-canvas hover:text-ink hover:border-hairline-strong transition-all duration-200">
+        Start Fixing File Encodings
+      </a>
+    </div>
+  </div>
+
+  <div class="bg-canvas-soft py-16 md:py-24">
+    <div class="max-w-3xl mx-auto px-4 flex flex-col gap-12">
+      <!-- Technical explanation -->
+      <section class="flex flex-col gap-4">
+        <h2 class="text-lg font-semibold text-ink">Why do CSV encoding issues happen?</h2>
+        <p class="text-xs text-body leading-relaxed">
+          CSV files are plain text files, meaning they don't contain metadata specifying how the text is coded. When a database or Excel sheet exports data using legacy encodings (like **Windows-1252** or **ISO-8859-1 / Latin-1**) and another program opens it assuming **UTF-8**, special characters (such as accents, Umlauts, or currency signs) get garbled.
+        </p>
+        <p class="text-xs text-body leading-relaxed">
+          Common encoding issues include:
+        </p>
+        <ul class="list-disc pl-5 text-xs text-body flex flex-col gap-2">
+          <li><strong>UTF-8 interpreted as ISO-8859-1:</strong> Causes double-character glitches (e.g. <code class="font-mono text-red-500">Caf&eacute;</code> becomes <code class="font-mono text-red-500">Caf&Atilde;&copy;</code>).</li>
+          <li><strong>ISO-8859-1 interpreted as UTF-8:</strong> Displays standard replacement glyphs (e.g. <code class="font-mono text-red-500">Caf</code>) because the byte sequences are invalid in UTF-8.</li>
+        </ul>
+      </section>
+
+      <!-- How to fix -->
+      <section class="flex flex-col gap-4">
+        <h2 class="text-lg font-semibold text-ink">How we fix it in 3 steps:</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="border border-hairline rounded-lg bg-canvas p-5">
+            <div class="w-6 h-6 rounded-full bg-canvas-soft-2 border border-hairline flex items-center justify-center font-mono text-xs text-ink font-semibold mb-3">1</div>
+            <h3 class="text-xs font-semibold text-ink mb-1.5">Upload File</h3>
+            <p class="text-[11px] text-body leading-relaxed">Drag your CSV or TXT file into the tool. We read the binary signature locally in your browser.</p>
+          </div>
+          <div class="border border-hairline rounded-lg bg-canvas p-5">
+            <div class="w-6 h-6 rounded-full bg-canvas-soft-2 border border-hairline flex items-center justify-center font-mono text-xs text-ink font-semibold mb-3">2</div>
+            <h3 class="text-xs font-semibold text-ink mb-1.5">Auto-Detect</h3>
+            <p class="text-[11px] text-body leading-relaxed">Our script scans byte layouts to detect Windows-1252, ASCII, or Latin-1 formats automatically.</p>
+          </div>
+          <div class="border border-hairline rounded-lg bg-canvas p-5">
+            <div class="w-6 h-6 rounded-full bg-canvas-soft-2 border border-hairline flex items-center justify-center font-mono text-xs text-ink font-semibold mb-3">3</div>
+            <h3 class="text-xs font-semibold text-ink mb-1.5">Convert to UTF-8</h3>
+            <p class="text-[11px] text-body leading-relaxed">We decode using the original format and rewrite standard UTF-8 bytes with a UTF-8 BOM flag for Excel compatibility.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy callout -->
+      <div class="p-6 rounded-xl border border-success/15 bg-success/5 flex gap-4 items-start">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="text-success mt-0.5 shrink-0">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        <div>
+          <h3 class="text-xs font-semibold text-success mb-1">Your data never leaves your device</h3>
+          <p class="text-[11px] text-body leading-relaxed">
+            Other online converters upload your CSV files to their servers, posing significant security risks for client or corporate data. CSV Encoding Fixer parses, repairs, and converts files strictly on your local machine, inside your web browser.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

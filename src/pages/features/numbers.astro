@@ -1,0 +1,77 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout 
+  title="Fix CSV Decimal Separator & Thousands Separator Online"
+  description="Fix CSV decimal separator issues and strip thousands separators. Easily fix CSV encoding online and normalize European decimal formats in your browser."
+  canonicalUrl="https://fixcsvencoding.com/features/numbers"
+>
+  <div class="bg-canvas border-b border-hairline py-16 md:py-24">
+    <div class="max-w-4xl mx-auto px-4">
+      <span class="font-mono text-xs text-success uppercase tracking-wider font-semibold">Feature Guide</span>
+      <h1 class="text-3xl md:text-5xl font-semibold tracking-tight text-ink mt-3 mb-6">
+        Fix CSV numbers.
+      </h1>
+      <p class="text-sm md:text-base text-body leading-relaxed max-w-2xl mb-8">
+        Are databases failing to import your CSV file due to European decimal separators (<code class="font-mono bg-canvas-soft-2 px-1 border border-hairline rounded">,</code>) or thousands separators (<code class="font-mono bg-canvas-soft-2 px-1 border border-hairline rounded">.</code>)? Fix and normalize your numeric fields in seconds.
+      </p>
+      <a href="/" class="inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold rounded-md bg-ink text-canvas border border-ink hover:bg-canvas hover:text-ink hover:border-hairline-strong transition-all duration-200">
+        Start Normalizing Numbers
+      </a>
+    </div>
+  </div>
+
+  <div class="bg-canvas-soft py-16 md:py-24">
+    <div class="max-w-3xl mx-auto px-4 flex flex-col gap-12">
+      <!-- Technical explanation -->
+      <section class="flex flex-col gap-4">
+        <h2 class="text-lg font-semibold text-ink">European vs. Standard Number Formatting</h2>
+        <p class="text-xs text-body leading-relaxed">
+          Number formatting conventions vary significantly across countries. While the US and UK use a dot (<code>.</code>) for decimals and a comma (<code>,</code>) for thousands, most of Europe and South America do the exact opposite:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-2">
+          <div class="border border-hairline rounded-lg bg-canvas p-4">
+            <h3 class="text-xs font-semibold text-ink mb-1">Standard Format</h3>
+            <p class="font-mono text-sm text-success mb-1">1,234,567.89</p>
+            <span class="text-[10px] text-mute">Used in US, UK, Canada, Australia, etc.</span>
+          </div>
+          <div class="border border-hairline rounded-lg bg-canvas p-4">
+            <h3 class="text-xs font-semibold text-ink mb-1">European Format</h3>
+            <p class="font-mono text-sm text-amber-500 mb-1">1.234.567,89</p>
+            <span class="text-[10px] text-mute">Used in Germany, France, Italy, Brazil, etc.</span>
+          </div>
+        </div>
+        <p class="text-xs text-body leading-relaxed">
+          When databases or data loaders (like MySQL, PostgreSQL, Pandas, or BigQuery) parse CSV files, they expect numbers to be in the Standard Format. If they encounter a comma as a decimal or a dot as a thousands separator, they fail to recognize the values as numbers, resulting in either database import crashes or corrupted integer storage.
+        </p>
+      </section>
+
+      <!-- How we clean numbers -->
+      <section class="flex flex-col gap-4">
+        <h2 class="text-lg font-semibold text-ink">How we clean numbers automatically:</h2>
+        <p class="text-xs text-body leading-relaxed">
+          Our analyzer scans numeric columns in your CSV files. When you enable the fixes, it does the following:
+        </p>
+        <ul class="list-disc pl-5 text-xs text-body flex flex-col gap-2">
+          <li><strong>Remove thousands separators:</strong> Strips commas, dots, or spaces used as thousands separators (e.g. <code>1.234,56</code> -> <code>1234,56</code>). This simplifies parsing.</li>
+          <li><strong>Fix decimal separator:</strong> Converts the decimal comma to a standard dot (e.g. <code>1234,56</code> -> <code>1234.56</code>).</li>
+          <li><strong>Remove leading/trailing spaces:</strong> Trims unnecessary spaces inside numerical fields that might cause parsing errors (e.g. <code> 450.99 </code> -> <code>450.99</code>).</li>
+        </ul>
+      </section>
+
+      <!-- Privacy card -->
+      <div class="p-6 rounded-xl border border-success/15 bg-success/5 flex gap-4 items-start">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="text-success mt-0.5 shrink-0">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        <div>
+          <h3 class="text-xs font-semibold text-success mb-1">Processed entirely in your browser</h3>
+          <p class="text-[11px] text-body leading-relaxed">
+            Financial, sales, and inventory spreadsheets often contain confidential business metrics. Using external online converters exposes your CSV data to server logs and third parties. CSV Encoding Fixer processes everything client-side.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

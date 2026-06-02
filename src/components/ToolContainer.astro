@@ -1,0 +1,1108 @@
+---
+import StepIndicator from './StepIndicator.astro';
+---
+
+<!-- External CDN CDNs for PapaParse and SheetJS -->
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" is:inline></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" is:inline></script>
+
+<div class="w-full max-w-6xl mx-auto px-4 py-8">
+  <!-- Step Progress Indicator -->
+  <div id="step-indicator-wrapper">
+    <StepIndicator currentStep={1} />
+  </div>
+
+  <!-- STAGE 1: UPLOAD ZONE -->
+  <div id="stage-upload" class="block">
+    <div class="max-w-2xl mx-auto">
+      <div 
+        id="drop-zone" 
+        class="border-2 border-dashed border-hairline hover:border-hairline-strong rounded-xl bg-canvas p-10 md:p-16 text-center cursor-pointer transition-all duration-200 group flex flex-col items-center justify-center min-h-[300px]"
+      >
+        <input type="file" id="file-input" class="hidden" accept=".csv,.tsv,.txt,.xlsx" />
+        
+        <div class="p-4 rounded-full bg-canvas-soft border border-hairline mb-4 group-hover:scale-105 transition-transform">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-body">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+        </div>
+
+        <h2 class="text-lg font-semibold text-ink mb-1.5">Drag & drop your file here</h2>
+        <p class="text-xs text-body mb-6">
+          Supports <span class="font-mono bg-canvas-soft-2 px-1 py-0.5 rounded border border-hairline">.csv</span>, 
+          <span class="font-mono bg-canvas-soft-2 px-1 py-0.5 rounded border border-hairline">.tsv</span>, 
+          <span class="font-mono bg-canvas-soft-2 px-1 py-0.5 rounded border border-hairline">.txt</span>, 
+          and <span class="font-mono bg-canvas-soft-2 px-1 py-0.5 rounded border border-hairline">.xlsx</span>
+        </p>
+
+        <button class="px-4 py-2 text-xs font-semibold rounded-md bg-ink text-canvas hover:bg-canvas hover:text-ink border border-ink hover:border-hairline-strong transition-colors cursor-pointer">
+          Browse Files
+        </button>
+      </div>
+
+      <!-- Security / Compliance Badge -->
+      <div class="mt-6 flex items-center justify-center gap-2 text-xs text-success bg-success/5 border border-success/15 rounded-full py-2 px-4 w-fit mx-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <span class="font-medium tracking-tight">Your data never leaves your browser. 100% Client-Side.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 2: DETECTED ISSUES & PREVIEW -->
+  <div id="stage-fix" class="hidden">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left Column: Detected Issues Panel -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <div class="border border-hairline rounded-xl bg-canvas p-6 shadow-sm">
+          <div class="flex items-center justify-between border-b border-hairline pb-4 mb-4">
+            <h2 class="text-sm font-semibold tracking-tight text-ink">Detected Issues & Fixes</h2>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 font-mono text-[10px] rounded bg-canvas-soft-2 border border-hairline text-body" id="loaded-file-info">
+                file.csv
+              </span>
+              <button 
+                id="change-file-btn" 
+                class="px-2 py-0.5 text-[10px] font-semibold rounded bg-canvas hover:bg-canvas-soft-2 border border-hairline text-ink hover:text-ink cursor-pointer transition-colors"
+                title="Upload a different file"
+              >
+                Change File
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4.5" id="issues-list">
+            
+            <!-- 1. File Encoding -->
+            <div class="flex items-start justify-between gap-4 p-3 rounded-lg bg-canvas-soft border border-hairline">
+              <div class="flex-grow">
+                <div class="flex items-center gap-2 mb-0.5">
+                  <span class="text-xs font-semibold text-ink">Encoding</span>
+                  <span id="badge-encoding" class="text-[10px] px-1.5 py-0.5 font-mono rounded bg-amber-500/10 text-amber-500 border border-amber-500/25">UTF-8</span>
+                </div>
+                <p class="text-[11px] text-body">Convert to standard UTF-8 encoding for universal compatibility.</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer mt-1 select-none">
+                <input type="checkbox" id="toggle-encoding" class="sr-only peer" checked />
+                <div class="w-9 h-5 bg-canvas-soft-2 border border-hairline peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-mute peer-checked:after:bg-canvas after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:bg-ink peer-checked:border-ink transition-colors duration-200"></div>
+              </label>
+            </div>
+
+            <!-- 2. Delimiter Separator -->
+            <div class="flex items-start justify-between gap-4 p-3 rounded-lg bg-canvas-soft border border-hairline">
+              <div class="flex-grow">
+                <div class="flex items-center gap-2 mb-0.5">
+                  <span class="text-xs font-semibold text-ink">Delimiter</span>
+                  <span id="badge-delimiter" class="text-[10px] px-1.5 py-0.5 font-mono rounded bg-amber-500/10 text-amber-500 border border-amber-500/25">Semicolon (;)</span>
+                </div>
+                <p class="text-[11px] text-body">Normalize separators to standard comma delimiter (,).</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer mt-1 select-none">
+                <input type="checkbox" id="toggle-delimiter" class="sr-only peer" checked />
+                <div class="w-9 h-5 bg-canvas-soft-2 border border-hairline peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-mute peer-checked:after:bg-canvas after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:bg-ink peer-checked:border-ink transition-colors duration-200"></div>
+              </label>
+            </div>
+
+            <!-- 3. Decimal Format -->
+            <div class="flex items-start justify-between gap-4 p-3 rounded-lg bg-canvas-soft border border-hairline">
+              <div class="flex-grow">
+                <div class="flex items-center gap-2 mb-0.5">
+                  <span class="text-xs font-semibold text-ink">Decimal Separator</span>
+                  <span id="badge-decimals" class="text-[10px] px-1.5 py-0.5 font-mono rounded bg-amber-500/10 text-amber-500 border border-amber-500/25">Comma (,)</span>
+                </div>
+                <p class="text-[11px] text-body">Convert European decimals (e.g. 12,34) to standard dot format (12.34).</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer mt-1 select-none">
+                <input type="checkbox" id="toggle-decimals" class="sr-only peer" checked />
+                <div class="w-9 h-5 bg-canvas-soft-2 border border-hairline peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-mute peer-checked:after:bg-canvas after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:bg-ink peer-checked:border-ink transition-colors duration-200"></div>
+              </label>
+            </div>
+
+            <!-- 4. Date Formats -->
+            <div class="flex items-start justify-between gap-4 p-3 rounded-lg bg-canvas-soft border border-hairline">
+              <div class="flex-grow">
+                <div class="flex items-center gap-2 mb-0.5">
+                  <span class="text-xs font-semibold text-ink">Date Format</span>
+                  <span id="badge-dates" class="text-[10px] px-1.5 py-0.5 font-mono rounded bg-amber-500/10 text-amber-500 border border-amber-500/25">DD/MM/YYYY</span>
+                </div>
+                <p class="text-[11px] text-body">Standardize date columns to international ISO format (YYYY-MM-DD).</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer mt-1 select-none">
+                <input type="checkbox" id="toggle-dates" class="sr-only peer" checked />
+                <div class="w-9 h-5 bg-canvas-soft-2 border border-hairline peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-mute peer-checked:after:bg-canvas after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:bg-ink peer-checked:border-ink transition-colors duration-200"></div>
+              </label>
+            </div>
+
+            <!-- 5. Thousands Separator -->
+            <div class="flex items-start justify-between gap-4 p-3 rounded-lg bg-canvas-soft border border-hairline">
+              <div class="flex-grow">
+                <div class="flex items-center gap-2 mb-0.5">
+                  <span class="text-xs font-semibold text-ink">Thousands Separator</span>
+                  <span id="badge-thousands" class="text-[10px] px-1.5 py-0.5 font-mono rounded bg-amber-500/10 text-amber-500 border border-amber-500/25">Dot (.)</span>
+                </div>
+                <p class="text-[11px] text-body">Remove thousands separators (e.g. 1.234,56 → 1234.56) to prevent parsing errors.</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer mt-1 select-none">
+                <input type="checkbox" id="toggle-thousands" class="sr-only peer" checked />
+                <div class="w-9 h-5 bg-canvas-soft-2 border border-hairline peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-mute peer-checked:after:bg-canvas after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:bg-ink peer-checked:border-ink transition-colors duration-200"></div>
+              </label>
+            </div>
+
+            <!-- 6. Spaces in Numbers -->
+            <div class="flex items-start justify-between gap-4 p-3 rounded-lg bg-canvas-soft border border-hairline">
+              <div class="flex-grow">
+                <div class="flex items-center gap-2 mb-0.5">
+                  <span class="text-xs font-semibold text-ink">Spaces in Numbers</span>
+                  <span id="badge-spaces" class="text-[10px] px-1.5 py-0.5 font-mono rounded bg-amber-500/10 text-amber-500 border border-amber-500/25">Detected</span>
+                </div>
+                <p class="text-[11px] text-body">Strip leading, trailing, and inline spacing in numeric columns.</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer mt-1 select-none">
+                <input type="checkbox" id="toggle-spaces" class="sr-only peer" checked />
+                <div class="w-9 h-5 bg-canvas-soft-2 border border-hairline peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-mute peer-checked:after:bg-canvas after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:bg-ink peer-checked:border-ink transition-colors duration-200"></div>
+              </label>
+            </div>
+
+          </div>
+
+          <div class="mt-6 flex gap-3 border-t border-hairline pt-5">
+            <button 
+              id="reset-btn-fix" 
+              class="flex-1 px-4 py-2 border border-hairline text-xs font-semibold text-body hover:text-ink hover:bg-canvas-soft-2 rounded-md transition-colors cursor-pointer"
+            >
+              Reset
+            </button>
+            <button 
+              id="clean-btn" 
+              class="flex-1 px-4 py-2 bg-ink text-canvas border border-ink hover:bg-canvas hover:text-ink hover:border-hairline-strong text-xs font-semibold rounded-md transition-all cursor-pointer"
+            >
+              Clean & Download
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Live Preview Table -->
+      <div class="lg:col-span-7 border border-hairline rounded-xl bg-canvas shadow-sm overflow-hidden flex flex-col h-full min-h-[450px]">
+        <div class="border-b border-hairline p-4 bg-canvas flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-semibold tracking-tight text-ink">Live Preview</h3>
+            <p class="text-[11px] text-mute">Showing the first 8 rows. Updates in real-time as switches are toggled.</p>
+          </div>
+          <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-success/10 text-success border border-success/20">
+            Active Preview
+          </span>
+        </div>
+
+        <div class="flex-grow overflow-auto bg-canvas-soft-2">
+          <!-- The Table -->
+          <div class="min-w-full inline-block align-middle">
+            <table class="min-w-full divide-y divide-hairline" id="preview-table">
+              <thead class="bg-canvas-soft font-mono text-[10px] tracking-wider text-mute text-left uppercase">
+                <!-- Header will go here -->
+                <tr id="preview-thead-tr">
+                  <th class="px-4 py-3 text-center w-12 border-r border-hairline">#</th>
+                  <th class="px-4 py-3 font-semibold">Column Preview</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline bg-canvas text-xs text-body font-mono" id="preview-tbody">
+                <!-- Body rows will go here -->
+                <tr>
+                  <td colspan="2" class="px-4 py-8 text-center text-mute font-sans">
+                    No data loaded.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- STAGE 3: SUCCESS & DOWNLOAD -->
+  <div id="stage-download" class="hidden">
+    <div class="max-w-md mx-auto border border-hairline rounded-xl bg-canvas p-8 text-center shadow-lg">
+      <div class="w-14 h-14 bg-success/10 border border-success/20 rounded-full flex items-center justify-center mx-auto mb-4 text-success">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <polyline points="22 4 12 14.01 9 11.01" />
+        </svg>
+      </div>
+
+      <h2 class="text-lg font-semibold text-ink mb-1.5">File Cleaned Successfully!</h2>
+      <p class="text-xs text-body mb-6">
+        Your cleaned CSV file has been processed and saved to your device.
+      </p>
+
+      <div class="border border-hairline rounded-lg bg-canvas-soft p-4 text-left mb-6 flex flex-col gap-2.5 font-mono text-xs">
+        <div class="flex justify-between">
+          <span class="text-mute">Original File:</span>
+          <span class="text-ink font-semibold" id="summary-original-name">file.csv</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-mute">Output Format:</span>
+          <span class="text-success font-semibold">UTF-8 / Comma-Delimited</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-mute">Original Encoding:</span>
+          <span class="text-ink font-semibold" id="summary-original-encoding">Windows-1252</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-mute">Cleaned Rows:</span>
+          <span class="text-ink font-semibold" id="summary-cleaned-rows">1,250 rows</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <button 
+          id="redownload-btn" 
+          class="w-full px-4 py-2 bg-ink text-canvas border border-ink hover:bg-canvas hover:text-ink hover:border-hairline-strong text-xs font-semibold rounded-md transition-all cursor-pointer"
+        >
+          Download Again
+        </button>
+        <button 
+          id="clean-another-btn" 
+          class="w-full px-4 py-2 border border-hairline text-xs font-semibold text-body hover:text-ink hover:bg-canvas-soft-2 rounded-md transition-colors cursor-pointer"
+        >
+          Clean Another File
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENT STATE MACHINE & PARSING ENGINE SCRIPT -->
+<script>
+  // Declare interface references for TypeScript/build scoping
+  let Papa = (window as any).Papa;
+  let XLSX = (window as any).XLSX;
+
+  // State Management Object
+  const state = {
+    step: 1,
+    fileName: '',
+    fileSize: 0,
+    rawBuffer: null as Uint8Array | null,
+    rawText: '',
+    parsedData: [] as string[][],
+    cleanedData: [] as string[][],
+    
+    // Auto-detection results
+    detectedEncoding: 'UTF-8',
+    detectedDelimiter: ',',
+    detectedDecimal: '.',
+    detectedThousands: 'none',
+    detectedDateFormat: 'none',
+    hasSpaces: false,
+    columnTypes: [] as any[],
+  };
+
+  // DOM Elements
+  const dropZone = document.getElementById('drop-zone');
+  const fileInput = document.getElementById('file-input') as HTMLInputElement;
+  
+  // Toggles
+  const toggles = {
+    encoding: document.getElementById('toggle-encoding') as HTMLInputElement,
+    delimiter: document.getElementById('toggle-delimiter') as HTMLInputElement,
+    decimals: document.getElementById('toggle-decimals') as HTMLInputElement,
+    dates: document.getElementById('toggle-dates') as HTMLInputElement,
+    thousands: document.getElementById('toggle-thousands') as HTMLInputElement,
+    spaces: document.getElementById('toggle-spaces') as HTMLInputElement,
+  };
+
+  // Badges
+  const badges = {
+    encoding: document.getElementById('badge-encoding'),
+    delimiter: document.getElementById('badge-delimiter'),
+    decimals: document.getElementById('badge-decimals'),
+    dates: document.getElementById('badge-dates'),
+    thousands: document.getElementById('badge-thousands'),
+    spaces: document.getElementById('badge-spaces'),
+  };
+
+  // Stages
+  const stages = {
+    upload: document.getElementById('stage-upload'),
+    fix: document.getElementById('stage-fix'),
+    download: document.getElementById('stage-download'),
+  };
+
+  // Buttons
+  const resetBtnFix = document.getElementById('reset-btn-fix');
+  const cleanBtn = document.getElementById('clean-btn');
+  const redownloadBtn = document.getElementById('redownload-btn');
+  const cleanAnotherBtn = document.getElementById('clean-another-btn');
+  const loadedFileInfo = document.getElementById('loaded-file-info');
+  const changeFileBtn = document.getElementById('change-file-btn');
+
+  // Preview elements
+  const previewTheadTr = document.getElementById('preview-thead-tr');
+  const previewTbody = document.getElementById('preview-tbody');
+
+  // Summary Elements
+  const summaryOriginalName = document.getElementById('summary-original-name');
+  const summaryOriginalEncoding = document.getElementById('summary-original-encoding');
+  const summaryCleanedRows = document.getElementById('summary-cleaned-rows');
+
+  // Drag and Drop event listeners
+  if (dropZone && fileInput) {
+    dropZone.addEventListener('click', () => fileInput.click());
+    
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('border-ink');
+      dropZone.classList.add('bg-canvas-soft-2');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('border-ink');
+      dropZone.classList.remove('bg-canvas-soft-2');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('border-ink');
+      dropZone.classList.remove('bg-canvas-soft-2');
+      
+      const files = e.dataTransfer?.files;
+      if (files && files.length > 0) {
+        handleFileSelect(files[0]);
+      }
+    });
+
+    fileInput.addEventListener('change', () => {
+      const files = fileInput.files;
+      if (files && files.length > 0) {
+        handleFileSelect(files[0]);
+      }
+    });
+  }
+
+  // Handle uploaded file
+  function handleFileSelect(file: File) {
+    state.fileName = file.name;
+    state.fileSize = file.size;
+    
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const buffer = e.target?.result as ArrayBuffer;
+      state.rawBuffer = new Uint8Array(buffer);
+      
+      // Let's run parser & detections
+      processFileRaw();
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  // Detect encoding from uint8 array
+  function detectEncoding(uint8: Uint8Array): string {
+    let isASCII = true;
+    let isUTF8 = true;
+    
+    let i = 0;
+    while (i < uint8.length) {
+      let byte = uint8[i];
+      if (byte > 0x7F) {
+        isASCII = false;
+        
+        let seqLen = 0;
+        if ((byte & 0xE0) === 0xC0) seqLen = 1;
+        else if ((byte & 0xF0) === 0xE0) seqLen = 2;
+        else if ((byte & 0xF8) === 0xF0) seqLen = 3;
+        else {
+          isUTF8 = false;
+          break;
+        }
+        
+        if (i + seqLen >= uint8.length) {
+          isUTF8 = false;
+          break;
+        }
+        
+        let validSeq = true;
+        for (let j = 1; j <= seqLen; j++) {
+          if ((uint8[i + j] & 0xC0) !== 0x80) {
+            validSeq = false;
+            break;
+          }
+        }
+        if (!validSeq) {
+          isUTF8 = false;
+          break;
+        }
+        i += seqLen + 1;
+      } else {
+        i++;
+      }
+    }
+    
+    if (isASCII) return 'ASCII';
+    if (isUTF8) return 'UTF-8';
+    
+    for (let b of uint8) {
+      if (b >= 0x80 && b <= 0x9F) {
+        return 'Windows-1252';
+      }
+    }
+    return 'Latin-1';
+  }
+
+  // Custom delimiter detector
+  function detectDelimiter(text: string): string {
+    const delimiters = [',', ';', '\t', '|'];
+    const lines = text.split('\n').slice(0, 5).filter(line => line.trim().length > 0);
+    if (lines.length === 0) return ',';
+    
+    let bestDelimiter = ',';
+    let maxScore = -1;
+    
+    for (const delim of delimiters) {
+      const counts = lines.map(line => {
+        let count = 0;
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          if (line[i] === '"') inQuotes = !inQuotes;
+          else if (line[i] === delim && !inQuotes) count++;
+        }
+        return count;
+      });
+      
+      const allZero = counts.every(c => c === 0);
+      if (allZero) continue;
+      
+      const avg = counts.reduce((a, b) => a + b, 0) / counts.length;
+      const variance = counts.reduce((a, b) => a + Math.pow(b - avg, 2), 0) / counts.length;
+      const score = avg - variance;
+      
+      if (score > maxScore) {
+        maxScore = score;
+        bestDelimiter = delim;
+      }
+    }
+    
+    return bestDelimiter;
+  }
+
+  // Detect column formatting details (numbers, decimals, dates, thousands, spaces)
+  function detectColumnTypes(rows: string[][]) {
+    if (rows.length < 2) return [];
+    const numCols = rows[0].length;
+    const colTypes = Array(numCols).fill(null).map(() => ({
+      numberVotes: 0,
+      dateVotes: 0,
+      textVotes: 0,
+      total: 0,
+      hasSpaces: false,
+      commaDecimals: 0,
+      dotDecimals: 0,
+      thousandsDot: 0,
+      thousandsComma: 0,
+      thousandsSpace: 0,
+      dateFormats: {} as Record<string, number>
+    }));
+
+    for (let r = 1; r < Math.min(rows.length, 100); r++) {
+      const row = rows[r];
+      for (let c = 0; c < Math.min(row.length, numCols); c++) {
+        const val = row[c];
+        if (val === undefined || val === null || val.trim() === '') continue;
+        
+        colTypes[c].total++;
+        if (val !== val.trim()) {
+          colTypes[c].hasSpaces = true;
+        }
+        
+        const trimmed = val.trim();
+        
+        const ymdMatch = trimmed.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+        const dmyMatch = trimmed.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+        
+        if (ymdMatch) {
+          colTypes[c].dateVotes++;
+          colTypes[c].dateFormats['YYYY-MM-DD'] = (colTypes[c].dateFormats['YYYY-MM-DD'] || 0) + 1;
+        } else if (dmyMatch) {
+          colTypes[c].dateVotes++;
+          const p1 = parseInt(dmyMatch[1], 10);
+          const p2 = parseInt(dmyMatch[2], 10);
+          
+          if (p1 > 12) {
+            colTypes[c].dateFormats['DD-MM-YYYY'] = (colTypes[c].dateFormats['DD-MM-YYYY'] || 0) + 1;
+          } else if (p2 > 12) {
+            colTypes[c].dateFormats['MM-DD-YYYY'] = (colTypes[c].dateFormats['MM-DD-YYYY'] || 0) + 1;
+          } else {
+            colTypes[c].dateFormats['DD-MM-YYYY'] = (colTypes[c].dateFormats['DD-MM-YYYY'] || 0) + 1;
+            colTypes[c].dateFormats['MM-DD-YYYY'] = (colTypes[c].dateFormats['MM-DD-YYYY'] || 0) + 0.5;
+          }
+        } else {
+          const standardNum = trimmed.match(/^-?\d+\.\d+$/);
+          const euroNum = trimmed.match(/^-?\d+,\d+$/);
+          const standardThous = trimmed.match(/^-?\d{1,3}(,\d{3})+\.\d+$/);
+          const euroThous = trimmed.match(/^-?\d{1,3}(\.\d{3})+,\d+$/);
+          const spaceThousDot = trimmed.match(/^-?\d{1,3}(\s\d{3})+\.\d+$/);
+          const spaceThousComma = trimmed.match(/^-?\d{1,3}(\s\d{3})+,\d+$/);
+          
+          const isInt = trimmed.match(/^-?\d+$/);
+          const isIntThousComma = trimmed.match(/^-?\d{1,3}(,\d{3})+$/);
+          const isIntThousDot = trimmed.match(/^-?\d{1,3}(\.\d{3})+$/);
+          const isIntThousSpace = trimmed.match(/^-?\d{1,3}(\s\d{3})+$/);
+
+          if (standardNum || standardThous || spaceThousDot || isInt || isIntThousComma || isIntThousSpace) {
+            colTypes[c].numberVotes++;
+            if (standardNum || standardThous || spaceThousDot) colTypes[c].dotDecimals++;
+            if (standardThous || isIntThousComma) colTypes[c].thousandsComma++;
+            if (isIntThousSpace || spaceThousDot) colTypes[c].thousandsSpace++;
+          } else if (euroNum || euroThous || spaceThousComma || isIntThousDot) {
+            colTypes[c].numberVotes++;
+            if (euroNum || euroThous || spaceThousComma) colTypes[c].commaDecimals++;
+            if (euroThous || isIntThousDot) colTypes[c].thousandsDot++;
+            if (spaceThousComma) colTypes[c].thousandsSpace++;
+          } else {
+            colTypes[c].textVotes++;
+          }
+        }
+      }
+    }
+
+    return colTypes.map((col) => {
+      let type = 'text';
+      if (col.numberVotes > col.dateVotes && col.numberVotes > col.textVotes && col.numberVotes > 0) {
+        type = 'number';
+      } else if (col.dateVotes > col.numberVotes && col.dateVotes > col.textVotes && col.dateVotes > 0) {
+        type = 'date';
+      }
+      
+      let dateFormat = 'none';
+      if (type === 'date') {
+        let maxVotes = 0;
+        for (const fmt in col.dateFormats) {
+          if (col.dateFormats[fmt] > maxVotes) {
+            maxVotes = col.dateFormats[fmt];
+            dateFormat = fmt;
+          }
+        }
+      }
+      
+      return {
+        type,
+        hasSpaces: col.hasSpaces,
+        dotDecimals: col.dotDecimals,
+        commaDecimals: col.commaDecimals,
+        thousandsComma: col.thousandsComma,
+        thousandsDot: col.thousandsDot,
+        thousandsSpace: col.thousandsSpace,
+        dateFormat
+      };
+    });
+  }
+
+  // Main file processing handler
+  function processFileRaw() {
+    if (!state.rawBuffer) return;
+    
+    // 1. Detect encoding
+    state.detectedEncoding = detectEncoding(state.rawBuffer);
+    
+    // 2. Decode bytes into JS string
+    let decodeFormat = 'utf-8';
+    if (state.detectedEncoding === 'Windows-1252') decodeFormat = 'windows-1252';
+    else if (state.detectedEncoding === 'Latin-1') decodeFormat = 'iso-8859-1';
+    
+    const decoder = new TextDecoder(decodeFormat);
+    let fileText = '';
+    
+    // Excel check: SheetJS read
+    if (state.fileName.endsWith('.xlsx')) {
+      try {
+        Papa = (window as any).Papa;
+        XLSX = (window as any).XLSX;
+        const workbook = XLSX.read(state.rawBuffer, { type: 'array' });
+        const firstSheetName = workbook.SheetNames[0];
+        const worksheet = workbook.Sheets[firstSheetName];
+        fileText = XLSX.utils.sheet_to_csv(worksheet);
+        state.detectedEncoding = 'Excel Workbook (UTF-8)';
+      } catch (err) {
+        alert('Failed to parse Excel workbook. Please ensure it is not corrupt.');
+        return;
+      }
+    } else {
+      fileText = decoder.decode(state.rawBuffer);
+    }
+    
+    state.rawText = fileText;
+
+    // 3. Detect delimiter
+    state.detectedDelimiter = detectDelimiter(fileText);
+
+    // 4. Parse CSV text
+    const parseResults = Papa.parse(fileText, {
+      delimiter: state.detectedDelimiter,
+      header: false,
+      skipEmptyLines: 'greedy'
+    });
+
+    state.parsedData = parseResults.data as string[][];
+
+    // 5. Analyze Columns
+    state.columnTypes = detectColumnTypes(state.parsedData);
+
+    // Roll up formatting issues
+    let commaDec = 0;
+    let dotDec = 0;
+    let thDot = 0;
+    let thComma = 0;
+    let thSpace = 0;
+    let dateFmtVotes = {} as Record<string, number>;
+    let spacesFound = false;
+
+    state.columnTypes.forEach(col => {
+      commaDec += col.commaDecimals;
+      dotDec += col.dotDecimals;
+      thDot += col.thousandsDot;
+      thComma += col.thousandsComma;
+      thSpace += col.thousandsSpace;
+      if (col.hasSpaces) spacesFound = true;
+      if (col.dateFormat !== 'none') {
+        dateFmtVotes[col.dateFormat] = (dateFmtVotes[col.dateFormat] || 0) + 1;
+      }
+    });
+
+    state.detectedDecimal = commaDec > dotDec ? ',' : '.';
+    
+    if (state.detectedDecimal === ',') {
+      state.detectedThousands = thDot > 0 ? 'dot' : thSpace > 0 ? 'space' : 'none';
+    } else {
+      state.detectedThousands = thComma > 0 ? 'comma' : thSpace > 0 ? 'space' : 'none';
+    }
+
+    let primaryDateFormat = 'none';
+    let maxDateVotes = 0;
+    for (const fmt in dateFmtVotes) {
+      if (dateFmtVotes[fmt] > maxDateVotes) {
+        maxDateVotes = dateFmtVotes[fmt];
+        primaryDateFormat = fmt;
+      }
+    }
+    state.detectedDateFormat = primaryDateFormat;
+    state.hasSpaces = spacesFound;
+
+    // Apply detections to UI
+    applyDetectionsToUI();
+    
+    // Switch state and render
+    setStep(2);
+  }
+
+  // Map state to DOM controls
+  function applyDetectionsToUI() {
+    if (loadedFileInfo) {
+      loadedFileInfo.textContent = `${state.fileName} (${formatBytes(state.fileSize)})`;
+    }
+
+    // ENCODING
+    if (badges.encoding) {
+      badges.encoding.textContent = state.detectedEncoding;
+      if (state.detectedEncoding === 'UTF-8' || state.detectedEncoding === 'ASCII' || state.detectedEncoding.startsWith('Excel')) {
+        badges.encoding.className = "text-[10px] px-1.5 py-0.5 font-mono rounded bg-success/10 text-success border border-success/20";
+        toggles.encoding.checked = false; // no fix needed
+      } else {
+        badges.encoding.className = "text-[10px] px-1.5 py-0.5 font-mono rounded bg-amber-500/10 text-amber-500 border border-amber-500/25 animate-pulse";
+        toggles.encoding.checked = true; // suggest fixing
+      }
+    }
+
+    // DELIMITER
+    if (badges.delimiter) {
+      const names: Record<string, string> = { ',': 'Comma ( , )', ';': 'Semicolon ( ; )', '\t': 'Tab ( \\t )', '|': 'Pipe ( | )' };
+      badges.delimiter.textContent = names[state.detectedDelimiter] || 'Unknown';
+      if (state.detectedDelimiter === ',') {
+        badges.delimiter.className = "text-[10px] px-1.5 py-0.5 font-mono rounded bg-success/10 text-success border border-success/20";
+        toggles.delimiter.checked = false;
+      } else {
+        badges.delimiter.className = "text-[10px] px-1.5 py-0.5 font-mono rounded bg-amber-500/10 text-amber-500 border border-amber-500/25";
+        toggles.delimiter.checked = true;
+      }
+    }
+
+    // DECIMALS
+    if (badges.decimals) {
+      if (state.detectedDecimal === ',') {
+        badges.decimals.textContent = 'Comma ( , )';
+        badges.decimals.className = "text-[10px] px-1.5 py-0.5 font-mono rounded bg-amber-500/10 text-amber-500 border border-amber-500/25";
+        toggles.decimals.checked = true;
+      } else {
+        badges.decimals.textContent = 'Dot ( . )';
+        badges.decimals.className = "text-[10px] px-1.5 py-0.5 font-mono rounded bg-success/10 text-success border border-success/20";
+        toggles.decimals.checked = false;
+      }
+    }
+
+    // DATES
+    if (badges.dates) {
+      if (state.detectedDateFormat !== 'none' && state.detectedDateFormat !== 'YYYY-MM-DD') {
+        badges.dates.textContent = state.detectedDateFormat;
+        badges.dates.className = "text-[10px] px-1.5 py-0.5 font-mono rounded bg-amber-500/10 text-amber-500 border border-amber-500/25";
+        toggles.dates.checked = true;
+      } else {
+        badges.dates.textContent = state.detectedDateFormat === 'none' ? 'Standard/None' : 'YYYY-MM-DD';
+        badges.dates.className = "text-[10px] px-1.5 py-0.5 font-mono rounded bg-success/10 text-success border border-success/20";
+        toggles.dates.checked = false;
+      }
+    }
+
+    // THOUSANDS
+    if (badges.thousands) {
+      if (state.detectedThousands !== 'none') {
+        badges.thousands.textContent = state.detectedThousands === 'dot' ? 'Dot ( . )' : state.detectedThousands === 'comma' ? 'Comma ( , )' : 'Space';
+        badges.thousands.className = "text-[10px] px-1.5 py-0.5 font-mono rounded bg-amber-500/10 text-amber-500 border border-amber-500/25";
+        toggles.thousands.checked = true;
+      } else {
+        badges.thousands.textContent = 'None';
+        badges.thousands.className = "text-[10px] px-1.5 py-0.5 font-mono rounded bg-success/10 text-success border border-success/20";
+        toggles.thousands.checked = false;
+      }
+    }
+
+    // SPACES
+    if (badges.spaces) {
+      if (state.hasSpaces) {
+        badges.spaces.textContent = 'Detected';
+        badges.spaces.className = "text-[10px] px-1.5 py-0.5 font-mono rounded bg-amber-500/10 text-amber-500 border border-amber-500/25";
+        toggles.spaces.checked = true;
+      } else {
+        badges.spaces.textContent = 'None';
+        badges.spaces.className = "text-[10px] px-1.5 py-0.5 font-mono rounded bg-success/10 text-success border border-success/20";
+        toggles.spaces.checked = false;
+      }
+    }
+
+    // Generate Initial Preview
+    renderPreview();
+  }
+
+  // Reset toggles to detected recommendations
+  function resetToggles() {
+    applyDetectionsToUI();
+  }
+
+  // Format cell based on active fix toggles
+  function transformCell(val: string, colIndex: number): string {
+    if (val === undefined || val === null) return '';
+    let cleanVal = val;
+
+    const colMeta = state.columnTypes[colIndex];
+    if (!colMeta) return val;
+
+    // 1. Whitespace fixing (numbers only, or all cells if space toggle is active)
+    if (toggles.spaces.checked) {
+      if (colMeta.type === 'number') {
+        // Remove spaces inside numbers: e.g. " 1 234 . 56 " -> "1234.56"
+        cleanVal = cleanVal.replace(/\s+/g, '');
+      } else {
+        // Standard cells get standard trim
+        cleanVal = cleanVal.trim();
+      }
+    }
+
+    // 2. Number cleaning (Thousands and Decimals)
+    if (colMeta.type === 'number') {
+      const detectedThousands = state.detectedThousands;
+      const detectedDecimal = state.detectedDecimal;
+
+      if (toggles.thousands.checked && detectedThousands !== 'none') {
+        if (detectedThousands === 'dot') {
+          // Remove dot thousands: e.g. 1.234,56 -> 1234,56
+          // Match dots followed by 3 digits that are followed by either a comma decimal or end of word
+          cleanVal = cleanVal.replace(/\.(?=\d{3}(,|$))/g, '');
+        } else if (detectedThousands === 'comma') {
+          // Remove comma thousands: e.g. 1,234.56 -> 1234.56
+          cleanVal = cleanVal.replace(/,(?=\d{3}(\.|$))/g, '');
+        } else if (detectedThousands === 'space') {
+          // Remove space thousands: e.g. 1 234.56 -> 1234.56
+          cleanVal = cleanVal.replace(/\s(?=\d{3}([,.]|$))/g, '');
+        }
+      }
+
+      if (toggles.decimals.checked && detectedDecimal === ',') {
+        // Convert decimal comma to dot: e.g. 1234,56 -> 1234.56
+        // Replaces all remaining commas (since thousands are gone)
+        cleanVal = cleanVal.replace(/,/g, '.');
+      }
+    }
+
+    // 3. Date normalization
+    if (colMeta.type === 'date' && toggles.dates.checked && colMeta.dateFormat !== 'none') {
+      const trimVal = cleanVal.trim();
+      const fmt = colMeta.dateFormat;
+      
+      const pad = (n: string) => n.padStart(2, '0');
+
+      if (fmt === 'DD-MM-YYYY' || fmt === 'MM-DD-YYYY') {
+        const match = trimVal.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+        if (match) {
+          if (fmt === 'DD-MM-YYYY') {
+            const day = pad(match[1]);
+            const month = pad(match[2]);
+            const year = match[3];
+            cleanVal = `${year}-${month}-${day}`;
+          } else {
+            const month = pad(match[1]);
+            const day = pad(match[2]);
+            const year = match[3];
+            cleanVal = `${year}-${month}-${day}`;
+          }
+        }
+      } else if (fmt === 'YYYY-MM-DD') {
+        const match = trimVal.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+        if (match) {
+          const year = match[1];
+          const month = pad(match[2]);
+          const day = pad(match[3]);
+          cleanVal = `${year}-${month}-${day}`;
+        }
+      }
+    }
+
+    return cleanVal;
+  }
+
+  // Perform full dataset cleanup
+  function cleanFullData(): string[][] {
+    const cleaned: string[][] = [];
+    
+    // Add header unmodified
+    if (state.parsedData.length > 0) {
+      cleaned.push(state.parsedData[0]);
+    }
+
+    // Clean body rows
+    for (let r = 1; r < state.parsedData.length; r++) {
+      const row = state.parsedData[r];
+      const cleanedRow: string[] = [];
+      for (let c = 0; c < row.length; c++) {
+        cleanedRow.push(transformCell(row[c], c));
+      }
+      cleaned.push(cleanedRow);
+    }
+
+    return cleaned;
+  }
+
+  // Render first 8 rows in Live Preview
+  function renderPreview() {
+    if (!previewTheadTr || !previewTbody || state.parsedData.length === 0) return;
+
+    const headers = state.parsedData[0];
+    
+    // Render thead headers
+    previewTheadTr.innerHTML = `<th class="px-4 py-3 text-center w-12 border-r border-hairline font-semibold text-[10px] text-mute">#</th>` + 
+      headers.map((h, i) => {
+        const colMeta = state.columnTypes[i];
+        const typeBadge = colMeta 
+          ? `<span class="ml-1.5 text-[8px] font-mono font-semibold px-1 rounded-sm ${
+              colMeta.type === 'number' 
+                ? 'bg-blue-500/10 text-blue-500 border border-blue-500/20' 
+                : colMeta.type === 'date' 
+                  ? 'bg-violet-500/10 text-violet-500 border border-violet-500/20' 
+                  : 'bg-canvas-soft-2 border border-hairline text-mute'
+            }">${colMeta.type}</span>`
+          : '';
+        return `<th class="px-4 py-3 border-r border-hairline font-semibold text-ink text-left">
+          <div class="flex items-center justify-between">
+            <span>${escapeHTML(h || `Column ${i+1}`)}</span>
+            ${typeBadge}
+          </div>
+        </th>`;
+      }).join('');
+
+    // Render body rows (up to 8 rows)
+    const previewRows = state.parsedData.slice(1, 9);
+    
+    if (previewRows.length === 0) {
+      previewTbody.innerHTML = `<tr><td colspan="${headers.length + 1}" class="px-4 py-8 text-center text-mute">Empty File (No Rows Found)</td></tr>`;
+      return;
+    }
+
+    previewTbody.innerHTML = previewRows.map((row, rIndex) => {
+      const cells = row.map((cell, colIndex) => {
+        const cleaned = transformCell(cell, colIndex);
+        const hasChanged = cleaned !== cell;
+        
+        return `<td class="px-4 py-2.5 border-r border-hairline font-mono max-w-[200px] truncate ${
+          hasChanged 
+            ? 'bg-success/5 text-success font-semibold border-b border-success/15' 
+            : 'text-body'
+        }" title="Original: ${escapeHTML(cell)}">
+          ${escapeHTML(cleaned)}
+        </td>`;
+      }).join('');
+      
+      return `
+        <tr class="hover:bg-canvas-soft-2/50 transition-colors">
+          <td class="px-4 py-2.5 border-r border-hairline text-center text-mute bg-canvas-soft font-mono select-none">${rIndex + 1}</td>
+          ${cells}
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // Trigger file download
+  function triggerCleanAndDownload() {
+    // 1. Process dataset
+    state.cleanedData = cleanFullData();
+    
+    // 2. Unparse back to CSV using Comma delimiter
+    Papa = (window as any).Papa;
+    const delimiter = toggles.delimiter.checked ? ',' : state.detectedDelimiter;
+    
+    const outputCsv = Papa.unparse(state.cleanedData, {
+      delimiter: delimiter,
+      newline: '\n',
+    });
+
+    // 3. Setup blob and trigger download
+    // If user requested UTF-8 encoding (default active), we prepend UTF-8 BOM
+    // to ensure Excel recognizes standard UTF-8 characters.
+    let blobContent: any[] = [];
+    if (toggles.encoding.checked || state.detectedEncoding === 'UTF-8') {
+      blobContent.push(new Uint8Array([0xEF, 0xBB, 0xBF])); // UTF-8 BOM
+    }
+    blobContent.push(outputCsv);
+
+    const blob = new Blob(blobContent, { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    
+    // Format download name
+    let cleanName = state.fileName.replace(/\.[^/.]+$/, ""); // strip extension
+    cleanName = `${cleanName}_cleaned.csv`;
+
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.setAttribute('download', cleanName);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    // 4. Update Summary page
+    if (summaryOriginalName) summaryOriginalName.textContent = state.fileName;
+    if (summaryOriginalEncoding) summaryOriginalEncoding.textContent = state.detectedEncoding;
+    if (summaryCleanedRows) summaryCleanedRows.textContent = `${state.parsedData.length.toLocaleString()} rows`;
+
+    // 5. Navigate to stage 3
+    setStep(3);
+  }
+
+  // Step wizard toggle helper
+  function setStep(step: 1 | 2 | 3) {
+    state.step = step;
+    
+    // Update step indicator
+    const indicatorWrapper = document.getElementById('step-indicator-wrapper');
+    if (indicatorWrapper) {
+      // Re-compile or render a mock HTML inside wrapper to avoid full Astro reload
+      indicatorWrapper.innerHTML = `
+        <div class="w-full flex items-center justify-between max-w-xl mx-auto my-6 px-4">
+          <div class="flex items-center gap-2.5">
+            <span class="flex items-center justify-center w-6.5 h-6.5 rounded-full text-xs font-mono border transition-all duration-300 ${
+              step === 1 ? 'bg-ink text-canvas border-ink font-semibold' : 'bg-canvas text-success border-success'
+            }">
+              ${step > 1 ? `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>` : '1'}
+            </span>
+            <span class="text-xs font-medium tracking-tight ${step === 1 ? 'text-ink font-semibold' : 'text-body'}">Upload File</span>
+          </div>
+          <div class="flex-grow mx-4 h-px bg-hairline-strong/30 max-w-[60px] hidden sm:block">
+            <div class="h-full bg-success transition-all duration-500" style="width: ${step > 1 ? '100%' : '0%'}"></div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="flex items-center justify-center w-6.5 h-6.5 rounded-full text-xs font-mono border transition-all duration-300 ${
+              step === 2 ? 'bg-ink text-canvas border-ink font-semibold' : step > 2 ? 'bg-canvas text-success border-success' : 'bg-canvas text-mute border-hairline'
+            }">
+              ${step > 2 ? `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>` : '2'}
+            </span>
+            <span class="text-xs font-medium tracking-tight ${step === 2 ? 'text-ink font-semibold' : step > 2 ? 'text-body' : 'text-mute'}">Review & Fix</span>
+          </div>
+          <div class="flex-grow mx-4 h-px bg-hairline-strong/30 max-w-[60px] hidden sm:block">
+            <div class="h-full bg-success transition-all duration-500" style="width: ${step > 2 ? '100%' : '0%'}"></div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="flex items-center justify-center w-6.5 h-6.5 rounded-full text-xs font-mono border transition-all duration-300 ${
+              step === 3 ? 'bg-ink text-canvas border-ink font-semibold' : 'bg-canvas text-mute border-hairline'
+            }">3</span>
+            <span class="text-xs font-medium tracking-tight ${step === 3 ? 'text-ink font-semibold' : 'text-mute'}">Download CSV</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // Toggle Stage blocks
+    if (stages.upload && stages.fix && stages.download) {
+      if (step === 1) {
+        stages.upload.classList.replace('hidden', 'block');
+        stages.fix.classList.replace('block', 'hidden');
+        stages.download.classList.replace('block', 'hidden');
+        if (fileInput) fileInput.value = '';
+      } else if (step === 2) {
+        stages.upload.classList.replace('block', 'hidden');
+        stages.fix.classList.replace('hidden', 'block');
+        stages.download.classList.replace('block', 'hidden');
+      } else if (step === 3) {
+        stages.upload.classList.replace('block', 'hidden');
+        stages.fix.classList.replace('block', 'hidden');
+        stages.download.classList.replace('hidden', 'block');
+      }
+    }
+  }
+
+  // Add click handlers for switches and preview re-render
+  Object.values(toggles).forEach(toggle => {
+    if (toggle) {
+      toggle.addEventListener('change', renderPreview);
+    }
+  });
+
+  // Action Buttons Click Handlers
+  if (resetBtnFix) resetBtnFix.addEventListener('click', resetToggles);
+  if (cleanBtn) cleanBtn.addEventListener('click', triggerCleanAndDownload);
+  if (redownloadBtn) redownloadBtn.addEventListener('click', triggerCleanAndDownload);
+  
+  if (cleanAnotherBtn) {
+    cleanAnotherBtn.addEventListener('click', () => {
+      setStep(1);
+    });
+  }
+
+  if (changeFileBtn && fileInput) {
+    changeFileBtn.addEventListener('click', () => {
+      fileInput.value = '';
+      fileInput.click();
+    });
+  }
+
+  // Utilities
+  function formatBytes(bytes: number, decimals = 1) {
+    if (!+bytes) return '0 Bytes';
+    const k = 1024;
+    const dm = decimals < 0 ? 0 : decimals;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`;
+  }
+
+  function escapeHTML(str: string): string {
+    if (!str) return '';
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+</script>

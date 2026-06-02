@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout 
+  title="About CSV Encoding Fixer | Safe & Private CSV Tools"
+  description="Learn about our secure tools to fix CSV encoding online. Parse, convert, and clean vendor files without server uploads to keep your private data safe."
+  canonicalUrl="https://fixcsvencoding.com/about"
+>
+  <div class="bg-canvas border-b border-hairline py-16 md:py-24">
+    <div class="max-w-4xl mx-auto px-4">
+      <span class="font-mono text-xs text-success uppercase tracking-wider font-semibold">About Us</span>
+      <h1 class="text-3xl md:text-5xl font-semibold tracking-tight text-ink mt-3 mb-6">
+        Secure, serverless CSV utilities.
+      </h1>
+      <p class="text-sm md:text-base text-body leading-relaxed max-w-2xl mb-8">
+        CSV Encoding Fixer was built to solve a simple yet highly frustrating problem: fixing poorly formatted vendor CSV files without exposing sensitive client data to third-party servers.
+      </p>
+    </div>
+  </div>
+
+  <div class="bg-canvas-soft py-16 md:py-24">
+    <div class="max-w-3xl mx-auto px-4 flex flex-col gap-12">
+      <!-- Our Mission -->
+      <section class="flex flex-col gap-4">
+        <h2 class="text-lg font-semibold text-ink">The Client-Side Promise</h2>
+        <p class="text-xs text-body leading-relaxed">
+          Almost all online file utilities require you to upload your files to their servers, where they process the data and send a download link back. If your file contains proprietary financial details, private customer emails, or sensitive medical records, uploading them violates security policies (like GDPR or HIPAA) and exposes your company to liabilities.
+        </p>
+        <p class="text-xs text-body leading-relaxed">
+          We built <strong>CSV Encoding Fixer</strong> to perform 100% of the processing locally inside your web browser. When you select a file, it is loaded into your browser's local RAM. Our JavaScript parsing engine analyzes it, shows a preview, cleans it based on your preferences, and generates a download link instantly—all without sending a single byte of file content over the internet.
+        </p>
+      </section>
+
+      <!-- Technology Stack -->
+      <section class="flex flex-col gap-4">
+        <h2 class="text-lg font-semibold text-ink">Built on Open-Source Standards</h2>
+        <p class="text-xs text-body leading-relaxed">
+          To handle parsing and spreadsheet loading safely and efficiently, we leverage industry-standard open-source libraries:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="border border-hairline rounded-lg bg-canvas p-4">
+            <h3 class="text-xs font-semibold text-ink mb-1">PapaParse</h3>
+            <p class="text-xs text-body leading-relaxed">Used for lightning-fast CSV parsing and unparsing. Supports streams and auto-delimiter detection.</p>
+          </div>
+          <div class="border border-hairline rounded-lg bg-canvas p-4">
+            <h3 class="text-xs font-semibold text-ink mb-1">SheetJS (xlsx)</h3>
+            <p class="text-xs text-body leading-relaxed">Parsed locally to read Excel workbooks directly and output them as structured CSV strings.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="flex flex-col gap-4 pt-4 border-t border-hairline">
+        <h2 class="text-lg font-semibold text-ink">Frequently Asked Questions</h2>
+        
+        <div class="flex flex-col gap-4">
+          <div class="border border-hairline rounded-lg bg-canvas p-4">
+            <h4 class="text-xs font-semibold text-ink mb-1.5">Can I use this tool offline?</h4>
+            <p class="text-xs text-body leading-relaxed">
+              Yes! Once the page is loaded in your browser, you can disconnect your internet completely and the CSV cleaner will continue to work perfectly because all file operations are executed in your local JavaScript environment.
+            </p>
+          </div>
+
+          <div class="border border-hairline rounded-lg bg-canvas p-4">
+            <h4 class="text-xs font-semibold text-ink mb-1.5">How are Excel files processed?</h4>
+            <p class="text-xs text-body leading-relaxed">
+              When you load a <code class="font-mono bg-canvas-soft-2 px-1 border border-hairline rounded">.xlsx</code> spreadsheet, we use SheetJS to read the binary workbook array in memory, parse the first sheet, and convert it to standard comma-separated text. The resulting file is downloaded as a standard CSV.
+            </p>
+          </div>
+
+          <div class="border border-hairline rounded-lg bg-canvas p-4">
+            <h4 class="text-xs font-semibold text-ink mb-1.5">Why does Excel corrupt my UTF-8 characters?</h4>
+            <p class="text-xs text-body leading-relaxed">
+              Microsoft Excel often assumes that CSV files are in the local system's default legacy encoding (like Windows-1252) unless they contain a specific signature called a **BOM (Byte Order Mark)**. When downloading your clean file, we prepend this UTF-8 BOM automatically, ensuring Excel displays your special characters and accents perfectly on load.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</Layout>

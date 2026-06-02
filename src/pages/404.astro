@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout 
+  title="404: Page Not Found | CSV Encoding Fixer"
+  description="This page could not be found. Return to CSV Encoding Fixer homepage."
+>
+  <div class="flex-grow flex items-center justify-center min-h-[60vh] px-4">
+    <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+      <span class="font-mono text-3xl sm:text-5xl font-semibold tracking-tight text-ink">
+        404
+      </span>
+      <div class="w-px h-10 bg-hairline-strong/40 hidden sm:block"></div>
+      <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
+        <h1 class="text-xs sm:text-sm font-normal text-body mb-4">
+          This page could not be found.
+        </h1>
+        <a 
+          href="/" 
+          class="px-3.5 py-1.5 text-xs font-semibold rounded-md border border-hairline bg-canvas hover:bg-canvas-soft-2 text-ink transition-colors cursor-pointer"
+        >
+          Go Back Home
+        </a>
+      </div>
+    </div>
+  </div>
+</Layout>
